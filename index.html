@@ -50,13 +50,18 @@ footer{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480
 .pcHint{display:none}
 @media (min-width:900px){
  body{max-width:1180px;width:100%}
- header{position:sticky;top:0;z-index:30;background:var(--bg);padding:20px 24px 12px;border-bottom:1px solid var(--line)}
- .themes{position:fixed;top:18px;right:max(24px,calc(50% - 566px));z-index:31;padding:0;width:360px}
- .tabs{top:74px;bottom:auto;left:auto;right:max(24px,calc(50% - 566px));transform:none;width:auto;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+ header{position:sticky;top:0;z-index:30;background:var(--bg);padding:20px 700px 12px 24px;border-bottom:1px solid var(--line);min-height:84px;display:flex;align-items:center;grid-column:1/-1;grid-row:2}
+ .themes{position:fixed;top:24px;right:max(24px,calc(50% - 566px));z-index:34;width:360px;padding:0;margin:0}
+ .tabs{position:fixed;top:24px;right:calc(max(24px, calc(50% - 566px)) + 372px);bottom:auto;left:auto;transform:none;z-index:34;display:flex;width:auto;background:var(--card);border:1px solid var(--line);border-radius:999px;overflow:hidden}
  .tabs button{padding:0 18px;min-height:48px}
- .hero{margin:18px 24px 8px;padding:28px}
- main{padding:12px 24px 90px}
- #view-customer.active{display:grid;grid-template-columns:1fr 1.25fr;gap:8px 28px;align-items:start}
+ .hero{grid-column:1;grid-row:3;margin:20px 0 0;padding:32px;position:sticky;top:104px}
+ .hero h2{font-size:29px}
+ body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:36px;align-items:start;padding:0 24px}
+ .notice{grid-column:1/-1;grid-row:1;margin:0 -24px}
+ main{grid-column:2;grid-row:3;padding:0 0 40px}
+ body:has(#view-store.active) main,body:has(#view-compare.active) main{grid-column:1/-1}
+ body:has(#view-store.active) .hero,body:has(#view-compare.active) .hero{display:none}
+ #view-customer.active{display:block}
  #view-customer h2,#view-customer>p{grid-column:1}
  #view-customer .card{grid-column:2;grid-row:1/span 3}
  #myRequest{grid-column:1}
@@ -64,13 +69,14 @@ footer{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480
  #view-store>.row{grid-column:1/span 2}
  #requestList{grid-column:1}
  .pcHint{display:block;grid-column:2;grid-row:2;color:var(--muted)}
- #quoteFormCard{grid-column:2;grid-row:2;position:sticky;top:150px;z-index:2}
+ #quoteFormCard{grid-column:2;grid-row:2;position:sticky;top:104px;z-index:2}
+ #view-store:has(#quoteFormCard:not([hidden])) .pcHint{display:none}
  #view-compare.active{display:grid;grid-template-columns:320px 1fr;gap:8px 28px;align-items:start}
  #view-compare h2,#view-compare>p,#view-compare label,#compareRequest,#quoteCount,#view-compare h3,.sortRow{grid-column:1}
  #quoteList{grid-column:2;grid-row:1/span 8;display:grid;grid-template-columns:1fr 1fr;gap:16px}
  #quoteList .card{margin:0}
  .sheet{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:560px;max-height:84dvh;border-radius:24px}
- footer{width:min(1180px,100%)}
+ footer{position:static;left:auto;transform:none;width:100%;margin-top:24px;grid-column:1/-1}
 }
 </style>
 </head>
