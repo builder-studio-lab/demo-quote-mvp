@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>모바일마루 · 견적 비교 시연</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#eef4f8;color:#17202a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{max-width:480px;margin:0 auto;background:#fff;min-height:100dvh;overflow-x:hidden}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.notice{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#e6f7f2;color:#075e4d;padding:8px 14px;font-size:13px}
+.notice button{border:0;background:transparent;min-width:44px;min-height:32px;font-size:18px;color:inherit}
+header{padding:18px 18px 10px}header h1{margin:0;font-size:26px;color:#0757c8}header p{margin:6px 0 0;color:#5b6b7a;font-size:14px}
+main{padding:8px 16px 150px}.view{display:none}.view.active{display:block}
+.card{border:1px solid #dbe7f0;border-radius:18px;padding:16px;margin:12px 0;background:#fff;box-shadow:0 4px 18px rgba(7,87,200,.06)}
+h2{font-size:20px;margin:14px 0 8px}h3{font-size:16px;margin:18px 0 8px}.muted{color:#667789;font-size:14px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px;padding:10px 14px;border:1px solid #b9d2ea;border-radius:999px;background:#f4f9ff;color:#174a7c}
+.chip.selected{background:#0877e8;border-color:#0877e8;color:#fff;font-weight:700}
+label{display:block;font-weight:700;margin:16px 0 8px}select,input,textarea{width:100%;min-height:48px;border:1px solid #c8d8e6;border-radius:12px;padding:11px 12px;background:#fff}
+textarea{min-height:76px;resize:vertical}.primary{width:100%;min-height:54px;border:0;border-radius:14px;background:#0877e8;color:#fff;font-weight:800;font-size:17px;margin-top:18px}
+.secondary{min-height:48px;border:1px solid #b9d2ea;border-radius:12px;background:#f4f9ff;color:#0757c8;padding:10px 14px;font-weight:700}
+.badge{display:inline-block;padding:4px 9px;border-radius:999px;background:#e6f7f2;color:#047857;font-size:12px;font-weight:800}
+.badge.new{background:#ffe8e8;color:#c81e1e}.badge.best{background:#fff1c2;color:#8a5a00}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.price{font-size:28px;font-weight:900;color:#0757c8;white-space:nowrap}
+.quote{border:2px solid #dbe7f0}.quote.best{border-color:#12b886}.meta{line-height:1.65;color:#405466}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(46px + env(safe-area-inset-bottom));width:min(480px,100%);display:grid;grid-template-columns:1fr 1fr 1fr;background:#fff;border-top:1px solid #dbe7f0;z-index:20}
+.tabs button{min-height:58px;border:0;background:#fff;color:#667789;font-weight:700}.tabs button.selected{color:#0877e8;box-shadow:inset 0 3px #0877e8}
+footer{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);padding:7px 12px calc(7px + env(safe-area-inset-bottom));background:#f7f9fb;color:#8493a3;text-align:center;font-size:11px;line-height:1.45;z-index:19}
+.toast{position:fixed;left:50%;bottom:126px;transform:translateX(-50%);background:#17202a;color:#fff;padding:12px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:90%;text-align:center}
+.toast.show{opacity:1}.sheetWrap{position:fixed;inset:0;background:rgba(0,0,0,.38);display:none;z-index:40}.sheetWrap.open{display:block}
+.sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);max-height:82dvh;background:#fff;border-radius:24px 24px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.messages{overflow:auto;padding:10px 0;min-height:220px}.msg{max-width:78%;padding:10px 13px;border-radius:16px;margin:8px 0;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.msg.me{margin-left:auto;background:#0877e8;color:#fff;border-bottom-right-radius:4px}.msg.store{background:#eef4f8;border-bottom-left-radius:4px}
+.sendRow{display:flex;gap:8px}.sendRow input{flex:1}.sendRow button{min-width:76px;border:0;border-radius:12px;background:#12b886;color:#fff;font-weight:800}
+.sortRow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.empty{padding:28px 12px;text-align:center;color:#667789}
+@media(max-width:390px){main{padding-left:14px;padding-right:14px}.price{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="notice" id="notice"><span>시연용 프로토타입 · 고객 → 매장 → 비교 순서로 눌러보세요</span><button id="noticeClose" aria-label="안내 닫기">×</button></div>
+<header><h1>모바일마루</h1><p>인터넷·휴대폰·렌탈 견적을 한곳에서 비교하는 시연 화면입니다.</p></header>
+<main>
+<section class="view active" id="view-customer">
+<h2>견적 요청</h2><p class="muted">연락처 없이 조건만 골라 보세요. 요청하면 매장 화면에 바로 나타납니다.</p>
+<div class="card">
+<h3>상품군</h3><div class="chips" id="productChips"></div>
+<label for="carrier">통신사</label><select id="carrier"></select>
+<label for="region">지역</label><select id="region"></select>
+<h3>희망 조건</h3><div class="chips" id="conditionChips"></div>
+<label for="conditionText">직접 입력</label><input id="conditionText" maxlength="60" placeholder="예: 월 5만 원 이하">
+<label for="timing">희망 개통 시기</label><select id="timing"><option>이번 주</option><option>이번 달</option><option>내년 초</option></select>
+<button class="primary" id="requestBtn">견적 요청하기</button>
+</div>
+<div id="myRequest"></div>
+</section>
+
+<section class="view" id="view-store">
+<div class="row"><div><h2>매장 화면</h2><p class="muted">접수된 요청에 견적을 보내 보세요.</p></div><button class="secondary" id="resetBtn" style="white-space:nowrap">샘플 초기화</button></div>
+<div id="requestList"></div>
+<div class="card" id="quoteFormCard" hidden>
+<h3 id="quoteFormTitle">견적 보내기</h3>
+<label for="storeName">매장명</label><input id="storeName" value="동구 모바일센터" maxlength="30">
+<label for="monthly">월 요금(원)</label><input id="monthly" type="number" min="0" step="100" value="45000">
+<label for="cash">현금 지원금(원)</label><input id="cash" type="number" min="0" step="10000" value="200000">
+<label for="gift">사은품</label><select id="gift"><option>없음</option><option>공기청정기</option><option>무선이어폰</option><option>상품권 5만 원</option></select>
+<label for="quoteCondition">한 줄 조건</label><textarea id="quoteCondition" maxlength="100">인터넷 1G + TV 200채널 · 3년 약정 · 설치비 무료</textarea>
+<button class="primary" id="sendQuoteBtn">견적서 발송</button>
+</div>
+</section>
+
+<section class="view" id="view-compare">
+<h2>견적 비교·상담</h2><p class="muted">요청을 고르고 혜택순 또는 월요금순으로 비교해 보세요.</p>
+<label for="compareRequest">요청 선택</label><select id="compareRequest"></select><p class="muted" id="quoteCount"></p>
+<h3>정렬</h3><div class="sortRow"><button class="chip selected" id="sortBenefit">혜택순</button><button class="chip" id="sortMonthly">월요금순</button></div>
+<div id="quoteList"></div>
+</section>
+</main>
+
+<nav class="tabs" aria-label="주요 화면">
+<button data-view="customer" class="selected">고객</button><button data-view="store">매장</button><button data-view="compare">비교</button>
+</nav>
+<footer>Builder Studio Lab · MVP 시연용 프로토타입<br>실제 개통·결제·상담 연결은 없는 시연 화면입니다</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="sheetWrap" id="sheetWrap" aria-hidden="true">
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
+<div class="row"><div><h2 id="chatTitle">상담</h2><p class="muted">시연용 1:1 상담입니다.</p></div><button class="secondary" id="chatClose">닫기</button></div>
+<div class="messages" id="messages"></div>
+<div class="sendRow"><input id="chatInput" maxlength="200" placeholder="메시지를 입력하세요"><button id="chatSend">전송</button></div>
+</div></div>
+
+<script>
+"use strict";
+var KEY="mobilemaru-demo-v1";
+var products=["인터넷+TV","휴대폰","알뜰폰","가전 렌탈"];
+var carriers=["SKT","KT","LG U+","알뜰폰","상관없음"];
+var regions=["부산 동구","부산 해운대구","부산 부산진구","서울 강남구","부산 남구","울산 남구"];
+var conditions=["월 5만 원 이하","현금 지원금 최대","데이터 11GB 이상","설치비 무료","약정 짧게","사은품 선호"];
+var giftScore={"없음":0,"무선이어폰":80000,"상품권 5만 원":50000,"공기청정기":150000};
+var selectedProduct=products[0], selectedCondition=conditions[0], sortMode="benefit", quoteTargetId=null, chatQuoteId=null;
+function seed(){return {
+ requests:[
+  {id:"r1",product:"인터넷+TV",carrier:"KT",region:"부산 동구",condition:"월 5만 원 이하",timing:"이번 달",createdAt:Date.now()-3600000,isNew:false},
+  {id:"r2",product:"휴대폰",carrier:"SKT",region:"부산 동구",condition:"현금 지원금 최대",timing:"이번 주",createdAt:Date.now()-7200000,isNew:false},
+  {id:"r3",product:"알뜰폰",carrier:"알뜰폰",region:"부산 해운대구",condition:"데이터 11GB 이상",timing:"이번 달",createdAt:Date.now()-10800000,isNew:false}
+ ],
+ quotes:[
+  {id:"q1",requestId:"r1",store:"동구 모바일센터",monthly:45000,cash:300000,gift:"공기청정기",condition:"인터넷 1G + TV 200채널 · 3년 약정 · 설치비 무료"},
+  {id:"q2",requestId:"r1",store:"부산 스마트샵",monthly:42000,cash:200000,gift:"상품권 5만 원",condition:"인터넷 500M + TV 기본 · 3년 약정"},
+  {id:"q3",requestId:"r2",store:"해운대 통신마트",monthly:69000,cash:450000,gift:"무선이어폰",condition:"기기값 포함 · 24개월 · 요금제 유지 조건"},
+  {id:"q4",requestId:"r2",store:"센텀 IT마트",monthly:64000,cash:350000,gift:"없음",condition:"기기값 포함 · 24개월 · 번호이동"},
+  {id:"q5",requestId:"r3",store:"온누리 알뜰폰",monthly:33000,cash:0,gift:"상품권 5만 원",condition:"데이터 11GB+ · 약정 없음"},
+  {id:"q6",requestId:"r3",store:"부산 스마트샵",monthly:36000,cash:50000,gift:"없음",condition:"데이터 무제한 · 약정 없음"}
+ ],
+ chats:{q1:[{from:"store",text:"안녕하세요. 견적 조건 궁금하신 점 편하게 물어보세요.",at:Date.now()-1800000},{from:"me",text:"설치 일정은 얼마나 걸리나요?",at:Date.now()-1700000}]}
+};}
+function load(){try{var raw=localStorage.getItem(KEY);if(!raw){var s=seed();localStorage.setItem(KEY,JSON.stringify(s));return s;}return JSON.parse(raw);}catch(e){return seed();}}
+var state=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
+function money(n){return Number(n||0).toLocaleString("ko-KR")+"원";}
+function timeText(t){return new Date(t).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});}
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2200);}
+function fillSelect(id,items){var s=document.getElementById(id);s.textContent="";items.forEach(function(x){var o=el("option","",x);o.value=x;s.appendChild(o);});}
+function chipGroup(id,items,get,set){var box=document.getElementById(id);box.textContent="";items.forEach(function(x){var b=el("button","chip"+(get()===x?" selected":""),x);b.type="button";b.addEventListener("click",function(){set(x);chipGroup(id,items,get,set);});box.appendChild(b);});}
+function requestSummary(r){return r.product+" · "+r.carrier+" · "+r.region+" · "+r.condition+" · "+r.timing;}
+function renderMyRequest(r){
+ var box=document.getElementById("myRequest");box.textContent="";if(!r)return;
+ var c=el("div","card");c.appendChild(el("span","badge","매장 견적을 기다리는 중"));
+ c.appendChild(el("h3","",requestSummary(r)));c.appendChild(el("p","muted","접수 시각: "+timeText(r.createdAt)+" · 매장 탭에서 견적을 보내면 비교 탭에 나타납니다."));
+ var go=el("button","secondary","비교 탭에서 견적 확인하기");go.type="button";go.style.width="100%";
+ go.addEventListener("click",function(){document.getElementById("compareRequest").value=r.id;renderCompare();switchView("compare");});
+ c.appendChild(go);box.appendChild(c);
+}
+function renderStore(){
+ var box=document.getElementById("requestList");box.textContent="";
+ if(!state.requests.length){box.appendChild(el("div","card empty","접수된 요청이 없습니다."));return;}
+ state.requests.slice().sort(function(a,b){return b.createdAt-a.createdAt;}).forEach(function(r){
+  var c=el("div","card");var top=el("div","row");top.appendChild(el("strong","",r.product+" · "+r.region));
+  if(r.isNew)top.appendChild(el("span","badge new","새 요청"));
+  c.appendChild(top);c.appendChild(el("p","meta",requestSummary(r)));c.appendChild(el("p","muted","접수: "+timeText(r.createdAt)));
+  var b=el("button","secondary","견적 보내기");b.type="button";
+  b.addEventListener("click",function(){quoteTargetId=r.id;document.getElementById("quoteFormCard").hidden=false;
+   document.getElementById("quoteFormTitle").textContent="견적 보내기 · "+requestSummary(r);
+   document.getElementById("quoteFormCard").scrollIntoView({behavior:"smooth",block:"start"});});
+  c.appendChild(b);box.appendChild(c);
+ });
+}
+function benefit(q){return Number(q.cash||0)+(giftScore[q.gift]||0);}
+function renderCompare(){
+ var sel=document.getElementById("compareRequest");var current=sel.value;
+ sel.textContent="";state.requests.forEach(function(r){var o=el("option","",requestSummary(r));o.value=r.id;sel.appendChild(o);});
+ if(current&&state.requests.some(function(r){return r.id===current;}))sel.value=current;
+ document.getElementById("sortBenefit").classList.toggle("selected",sortMode==="benefit");
+ document.getElementById("sortMonthly").classList.toggle("selected",sortMode==="monthly");
+ var box=document.getElementById("quoteList");box.textContent="";
+ var quotes=state.quotes.filter(function(q){return q.requestId===sel.value;});
+ document.getElementById("quoteCount").textContent=quotes.length?("도착한 견적 "+quotes.length+"건"):"아직 도착한 견적이 없습니다";
+ quotes.sort(function(a,b){return sortMode==="benefit"?benefit(b)-benefit(a):a.monthly-b.monthly;});
+ if(!quotes.length){box.appendChild(el("div","card empty","아직 도착한 견적이 없습니다. 매장 탭에서 견적을 보내 보세요."));return;}
+ quotes.forEach(function(q,i){
+  var c=el("div","card quote"+(i===0&&sortMode==="benefit"?" best":""));
+  var top=el("div","row");var left=el("div");left.appendChild(el("strong","",q.store));
+  if(i===0&&sortMode==="benefit"){left.appendChild(document.createTextNode(" "));left.appendChild(el("span","badge best","혜택 최고"));}
+  top.appendChild(left);top.appendChild(el("div","price","월 "+money(q.monthly)));c.appendChild(top);
+  c.appendChild(el("p","meta","현금 지원금 "+money(q.cash)+" · 사은품 "+q.gift));
+  c.appendChild(el("p","muted",q.condition));
+  var b=el("button","primary","상담하기");b.type="button";b.addEventListener("click",function(){openChat(q);});c.appendChild(b);box.appendChild(c);
+ });
+}
+function renderAll(){renderStore();renderCompare();}
+function switchView(name){
+ document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("active",v.id==="view-"+name);});
+ document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("selected",b.dataset.view===name);});
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function openChat(q){
+ chatQuoteId=q.id;document.getElementById("chatTitle").textContent=q.store+" 상담";
+ document.getElementById("sheetWrap").classList.add("open");document.getElementById("sheetWrap").setAttribute("aria-hidden","false");renderChat();
+}
+function closeChat(){document.getElementById("sheetWrap").classList.remove("open");document.getElementById("sheetWrap").setAttribute("aria-hidden","true");}
+function renderChat(){
+ var box=document.getElementById("messages");box.textContent="";
+ var list=(state.chats&&state.chats[chatQuoteId])||[];
+ if(!list.length)box.appendChild(el("p","muted","첫 메시지를 보내 보세요."));
+ list.forEach(function(m){box.appendChild(el("div","msg "+(m.from==="me"?"me":"store"),m.text));});
+ box.scrollTop=box.scrollHeight;
+}
+fillSelect("carrier",carriers);fillSelect("region",regions);
+chipGroup("productChips",products,function(){return selectedProduct;},function(x){selectedProduct=x;});
+chipGroup("conditionChips",conditions,function(){return selectedCondition;},function(x){selectedCondition=x;});
+document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){switchView(b.dataset.view);});});
+document.getElementById("noticeClose").addEventListener("click",function(){document.getElementById("notice").remove();});
+document.getElementById("requestBtn").addEventListener("click",function(){
+ var custom=document.getElementById("conditionText").value.trim();
+ var r={id:"r"+Date.now(),product:selectedProduct,carrier:document.getElementById("carrier").value,
+  region:document.getElementById("region").value,condition:custom||selectedCondition,
+  timing:document.getElementById("timing").value,createdAt:Date.now(),isNew:true};
+ state.requests.push(r);save();renderAll();renderMyRequest(r);
+ document.getElementById("compareRequest").value=r.id;renderCompare();toast("견적 요청이 접수됐습니다.");
+});
+document.getElementById("sendQuoteBtn").addEventListener("click",function(){
+ if(!quoteTargetId){toast("먼저 요청을 선택해 주세요.");return;}
+ var q={id:"q"+Date.now(),requestId:quoteTargetId,store:document.getElementById("storeName").value.trim()||"동구 모바일센터",
+  monthly:Math.max(0,Number(document.getElementById("monthly").value)||0),
+  cash:Math.max(0,Number(document.getElementById("cash").value)||0),
+  gift:document.getElementById("gift").value,condition:document.getElementById("quoteCondition").value.trim()};
+ state.quotes.push(q);
+ state.requests.forEach(function(r){if(r.id===quoteTargetId)r.isNew=false;});
+ save();renderAll();document.getElementById("compareRequest").value=quoteTargetId;renderCompare();toast("견적서가 발송됐습니다.");
+});
+document.getElementById("resetBtn").addEventListener("click",function(){
+ if(!confirm("샘플 데이터를 처음 상태로 되돌릴까요?"))return;
+ state=seed();save();quoteTargetId=null;document.getElementById("quoteFormCard").hidden=true;renderAll();renderMyRequest(null);toast("샘플 데이터로 초기화했습니다.");
+});
+document.getElementById("compareRequest").addEventListener("change",renderCompare);
+document.getElementById("sortBenefit").addEventListener("click",function(){sortMode="benefit";renderCompare();});
+document.getElementById("sortMonthly").addEventListener("click",function(){sortMode="monthly";renderCompare();});
+document.getElementById("chatClose").addEventListener("click",closeChat);
+document.getElementById("sheetWrap").addEventListener("click",function(e){if(e.target===this)closeChat();});
+function sendChat(){
+ var input=document.getElementById("chatInput");var text=input.value.trim();if(!text||!chatQuoteId)return;
+ if(!state.chats)state.chats={};if(!state.chats[chatQuoteId])state.chats[chatQuoteId]=[];
+ state.chats[chatQuoteId].push({from:"me",text:text,at:Date.now()});input.value="";save();renderChat();
+ setTimeout(function(){state.chats[chatQuoteId].push({from:"store",text:"확인했습니다. 시연 화면이라 실제 상담 연결은 없지만, 조건은 그대로 비교하실 수 있습니다.",at:Date.now()});save();renderChat();},700);
+}
+document.getElementById("chatSend").addEventListener("click",sendChat);
+document.getElementById("chatInput").addEventListener("keydown",function(e){if(e.key==="Enter")sendChat();});
+renderAll();
+</script>
+</body>
+</html>
