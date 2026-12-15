@@ -37,7 +37,7 @@ footer{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480
 </style>
 </head>
 <body>
-<div class="notice" id="notice"><span>시연용 프로토타입 — 실제 결제·개통 없음</span><button id="noticeClose" aria-label="안내 닫기">×</button></div>
+<div class="notice" id="notice"><span>시연용 프로토타입 · 고객 → 매장 → 비교 순서로 눌러보세요</span><button id="noticeClose" aria-label="안내 닫기">×</button></div>
 <header><h1>모바일마루</h1><p>인터넷·휴대폰·렌탈 견적을 한곳에서 비교하는 시연 화면입니다.</p></header>
 <main>
 <section class="view active" id="view-customer">
@@ -55,7 +55,7 @@ footer{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480
 </section>
 
 <section class="view" id="view-store">
-<div class="row"><div><h2>매장 화면</h2><p class="muted">접수된 요청에 견적을 보내 보세요.</p></div><button class="secondary" id="resetBtn">샘플 데이터 초기화</button></div>
+<div class="row"><div><h2>매장 화면</h2><p class="muted">접수된 요청에 견적을 보내 보세요.</p></div><button class="secondary" id="resetBtn" style="white-space:nowrap">샘플 초기화</button></div>
 <div id="requestList"></div>
 <div class="card" id="quoteFormCard" hidden>
 <h3 id="quoteFormTitle">견적 보내기</h3>
@@ -70,7 +70,7 @@ footer{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480
 
 <section class="view" id="view-compare">
 <h2>견적 비교·상담</h2><p class="muted">요청을 고르고 혜택순 또는 월요금순으로 비교해 보세요.</p>
-<label for="compareRequest">요청 선택</label><select id="compareRequest"></select>
+<label for="compareRequest">요청 선택</label><select id="compareRequest"></select><p class="muted" id="quoteCount"></p>
 <h3>정렬</h3><div class="sortRow"><button class="chip selected" id="sortBenefit">혜택순</button><button class="chip" id="sortMonthly">월요금순</button></div>
 <div id="quoteList"></div>
 </section>
@@ -128,7 +128,9 @@ function renderMyRequest(r){
  var box=document.getElementById("myRequest");box.textContent="";if(!r)return;
  var c=el("div","card");c.appendChild(el("span","badge","매장 견적을 기다리는 중"));
  c.appendChild(el("h3","",requestSummary(r)));c.appendChild(el("p","muted","접수 시각: "+timeText(r.createdAt)+" · 매장 탭에서 견적을 보내면 비교 탭에 나타납니다."));
- box.appendChild(c);
+ var go=el("button","secondary","비교 탭에서 견적 확인하기");go.type="button";go.style.width="100%";
+ go.addEventListener("click",function(){document.getElementById("compareRequest").value=r.id;renderCompare();switchView("compare");});
+ c.appendChild(go);box.appendChild(c);
 }
 function renderStore(){
  var box=document.getElementById("requestList");box.textContent="";
@@ -153,6 +155,7 @@ function renderCompare(){
  document.getElementById("sortMonthly").classList.toggle("selected",sortMode==="monthly");
  var box=document.getElementById("quoteList");box.textContent="";
  var quotes=state.quotes.filter(function(q){return q.requestId===sel.value;});
+ document.getElementById("quoteCount").textContent=quotes.length?("도착한 견적 "+quotes.length+"건"):"아직 도착한 견적이 없습니다";
  quotes.sort(function(a,b){return sortMode==="benefit"?benefit(b)-benefit(a):a.monthly-b.monthly;});
  if(!quotes.length){box.appendChild(el("div","card empty","아직 도착한 견적이 없습니다. 매장 탭에서 견적을 보내 보세요."));return;}
  quotes.forEach(function(q,i){
