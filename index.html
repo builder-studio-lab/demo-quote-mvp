@@ -55,13 +55,14 @@ footer{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480
  .themes{position:fixed;top:24px;right:max(24px,calc(50% - 566px));z-index:34;width:360px;padding:0;margin:0}
  .tabs{position:fixed;top:24px;right:calc(max(24px, calc(50% - 566px)) + 372px);bottom:auto;left:auto;transform:none;z-index:34;display:flex;width:auto;background:var(--card);border:1px solid var(--line);border-radius:999px;overflow:hidden}
  .tabs button{padding:0 18px;min-height:48px}
- .hero{grid-column:1;grid-row:3;margin:20px 0 0;padding:32px;position:sticky;top:104px}
+ .pcCol{grid-column:1;grid-row:3;display:flex;flex-direction:column;gap:16px;align-self:start;position:sticky;top:104px;margin-top:20px}
+ .hero{position:static;margin:0;padding:32px}
  .hero h2{font-size:29px}
  body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:36px;align-items:start;padding:0 24px}
  .notice{grid-column:1/-1;grid-row:1;margin:0 -24px}
  main{grid-column:2;grid-row:3;padding:0 0 40px}
  body:has(#view-store.active) main,body:has(#view-compare.active) main{grid-column:1/-1}
- body:has(#view-store.active) .hero,body:has(#view-compare.active) .hero{display:none}
+ body:has(#view-store.active) .pcCol,body:has(#view-compare.active) .pcCol{display:none}
  #view-customer.active{display:block}
  #view-customer h2,#view-customer>p{grid-column:1}
  #view-customer .card{grid-column:2;grid-row:1/span 3}
@@ -81,20 +82,19 @@ footer{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480
  footer{position:static;left:auto;transform:none;width:100%;margin-top:24px;grid-column:1/-1}
  header{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px}
  header p{margin:0}
- .pcGuide{display:block;grid-column:1;grid-row:4;margin:16px 0 0;padding:20px 22px}
+ .pcGuide{display:block;margin:0;padding:20px 22px}
  .pcGuide h3{margin:0 0 10px;font-size:16px}
  .pcGuide p{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
- body:has(#view-store.active) .pcGuide,body:has(#view-compare.active) .pcGuide{display:none}
-}
-@media (min-width:900px) and (max-width:1159px){header h1{font-size:20px}header p{font-size:12px;line-height:1.4}}
+ }
+@media (min-width:900px) and (max-width:1159px){header h1{font-size:20px}header p{font-size:12px;line-height:1.4}.tabs,.themes{top:58px}}
 </style>
 </head>
 <body>
 <div class="notice" id="notice"><span>시연용 프로토타입 · 고객 → 매장 → 비교 순서로 눌러보세요</span><button id="noticeClose" aria-label="안내 닫기">×</button></div>
 <header><h1>모바일마루</h1><p>인터넷·휴대폰·렌탈 견적을 한곳에서 비교하는 시연 화면입니다.</p></header>
 <nav class="themes" aria-label="테마 선택"><button data-theme-btn="blue">① 깔끔 블루</button><button data-theme-btn="dark">② 프리미엄 다크</button><button data-theme-btn="mint">③ 산뜻 민트</button></nav>
-<section class="hero"><h2>우리 동네 인터넷·휴대폰·렌탈 지원금 한눈에 비교</h2><p>조건만 고르면 매장 견적이 도착합니다 · 연락처 없이</p><div class="heroBadges"><span>이번 주 견적 6건</span><span>최대 현금 45만 원</span><span>상담 바로 가능</span></div></section>
-<div class="card pcGuide"><h3>시연 순서</h3><p>① 고객 탭에서 조건만 고르고 견적 요청</p><p>② 매장 탭에서 월 요금·지원금·사은품 넣고 견적 발송</p><p>③ 비교 탭에서 혜택순·월요금순으로 비교하고 상담</p><p class="muted">샘플 매장 5곳·견적 6건이 미리 들어 있고, 실제 결제·개통은 연결돼 있지 않습니다.</p></div>
+<div class="pcCol"><section class="hero"><h2>우리 동네 인터넷·휴대폰·렌탈 지원금 한눈에 비교</h2><p>조건만 고르면 매장 견적이 도착합니다 · 연락처 없이</p><div class="heroBadges"><span>이번 주 견적 6건</span><span>최대 현금 45만 원</span><span>상담 바로 가능</span></div></section>
+<div class="card pcGuide"><h3>시연 순서</h3><p>① 고객 탭에서 조건만 고르고 견적 요청</p><p>② 매장 탭에서 월 요금·지원금·사은품 넣고 견적 발송</p><p>③ 비교 탭에서 혜택순·월요금순으로 비교하고 상담</p><p class="muted">샘플 매장 5곳·견적 6건이 미리 들어 있고, 실제 결제·개통은 연결돼 있지 않습니다.</p></div></div>
 <main>
 <section class="view active" id="view-customer">
 <h2>견적 요청</h2><p class="muted">연락처 없이 조건만 골라 보세요. 요청하면 매장 화면에 바로 나타납니다.</p>
