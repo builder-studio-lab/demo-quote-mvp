@@ -46,6 +46,32 @@ footer{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480
 @media(max-width:390px){main{padding-left:14px;padding-right:14px}.price{font-size:25px}.themes button{font-size:12px;padding:8px 4px}}
 .hero h2,.hero p,.notice span{word-break:keep-all;overflow-wrap:anywhere}
 .card h3,.price,.meta,.muted{word-break:keep-all;overflow-wrap:anywhere}
+
+.pcHint{display:none}
+@media (min-width:900px){
+ body{max-width:1180px;width:100%}
+ header{position:sticky;top:0;z-index:30;background:var(--bg);padding:20px 24px 12px;border-bottom:1px solid var(--line)}
+ .themes{position:fixed;top:18px;right:max(24px,calc(50% - 566px));z-index:31;padding:0;width:360px}
+ .tabs{top:74px;bottom:auto;left:auto;right:max(24px,calc(50% - 566px));transform:none;width:auto;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+ .tabs button{padding:0 18px;min-height:48px}
+ .hero{margin:18px 24px 8px;padding:28px}
+ main{padding:12px 24px 90px}
+ #view-customer.active{display:grid;grid-template-columns:1fr 1.25fr;gap:8px 28px;align-items:start}
+ #view-customer h2,#view-customer>p{grid-column:1}
+ #view-customer .card{grid-column:2;grid-row:1/span 3}
+ #myRequest{grid-column:1}
+ #view-store.active{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;align-items:start}
+ #view-store>.row{grid-column:1/span 2}
+ #requestList{grid-column:1}
+ .pcHint{display:block;grid-column:2;grid-row:2;color:var(--muted)}
+ #quoteFormCard{grid-column:2;grid-row:2;position:sticky;top:150px;z-index:2}
+ #view-compare.active{display:grid;grid-template-columns:320px 1fr;gap:8px 28px;align-items:start}
+ #view-compare h2,#view-compare>p,#view-compare label,#compareRequest,#quoteCount,#view-compare h3,.sortRow{grid-column:1}
+ #quoteList{grid-column:2;grid-row:1/span 8;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ #quoteList .card{margin:0}
+ .sheet{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:560px;max-height:84dvh;border-radius:24px}
+ footer{width:min(1180px,100%)}
+}
 </style>
 </head>
 <body>
@@ -70,7 +96,7 @@ footer{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480
 
 <section class="view" id="view-store">
 <div class="row"><div><h2>매장 화면</h2><p class="muted">접수된 요청에 견적을 보내 보세요.</p></div><button class="secondary" id="resetBtn" style="white-space:nowrap">샘플 초기화</button></div>
-<div id="requestList"></div>
+<div id="requestList"></div><div class="card pcHint">왼쪽에서 요청을 고르면 견적서 발송 패널이 열립니다.</div>
 <div class="card" id="quoteFormCard" hidden>
 <h3 id="quoteFormTitle">견적 보내기</h3>
 <label for="storeName">매장명</label><input id="storeName" value="동구 모바일센터" maxlength="30">
